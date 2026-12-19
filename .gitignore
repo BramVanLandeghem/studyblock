@@ -1,0 +1,21 @@
+# geheimen en persoonlijke data: nooit committen
+*.env
+.env*
+studyblock-qr.png
+*qr*.png
+config.json
+sessions.jsonl
+state.json
+studyblock-stats.png
+
+# build- en hulpbestanden
+web-ext-artifacts/
+.web-extension-id
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+
+# de ondertekende extensie hoort in dist/ (die mag wél mee)
+*.xpi
+!dist/*.xpi
