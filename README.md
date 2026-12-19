@@ -79,6 +79,17 @@ Run `sudo studyblock phone-setup` to get the URL and token.
 Foqos itself is unlocked by scanning in Foqos, as usual. The token alone can only *lock*
 the laptop. Unlocking always requires the scanned code.
 
+## Android (Lock + studyblock)
+
+[Lock + studyblock](https://github.com/BramVanLandeghem/lock-studyblock) is a fork of the
+open-source Android blocker [Lock](https://github.com/NathanLenias/lock-app). It adds QR codes
+and barcodes as keys, next to NFC tags, plus a link to your laptop:
+- starting a session also locks the laptop;
+- stopping it with your QR code unlocks the laptop.
+
+To link it, run `sudo studyblock phone-setup`, tap the QR icon in the app and scan the code
+shown in the terminal.
+
 ## Making it hard to bypass
 
 Anyone with `sudo` can stop the service. For real commitment:

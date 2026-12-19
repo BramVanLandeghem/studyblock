@@ -665,6 +665,18 @@ def cmd_phone_setup(_):
     for ip in local_ips():
         print(f"  URL (via IP):    http://{ip}:{port}/lock")
     print(f"  token:           {cfg['api_token']}")
+    ips = local_ips()
+    url = f"http://{ips[0] if ips else host + '.local'}:{port}"
+    payload = "studyblock-setup:" + json.dumps({"url": url, "token": cfg["api_token"]})
+    try:
+        import qrcode
+        qr = qrcode.QRCode(border=1)
+        qr.add_data(payload)
+        qr.make(fit=True)
+        print("\nAndroid (Lock + studyblock): tik op het QR-icoon en scan deze code om te koppelen:\n")
+        qr.print_ascii(invert=True)
+    except Exception as e:
+        print(f"\n(Koppel-QR voor Android niet getoond: {e})")
     print("\nZie README.md, sectie 'Foqos-integratie', voor de stappen.")
     print("Werkt het niet? Herstart eerst de service: sudo systemctl restart studyblock")
 
