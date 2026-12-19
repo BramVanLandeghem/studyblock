@@ -112,6 +112,14 @@ sudo studyblock phone-setup         # toont URL en token
 - Ontgrendelen vereist altijd de gescande code. Het token alleen kan je laptop dus alleen
   **blokkeren**, niet deblokkeren.
 
+## Android (Lock + studyblock)
+
+Voor Android is er een fork van de open-source blocker Lock. Die voegt QR-codes en
+barcodes toe als sleutel, naast NFC-tags, en een koppeling met je laptop: een sessie starten
+blokkeert ook je laptop, en stoppen met je QR-code deblokkeert hem.
+Koppelen: voer `sudo studyblock phone-setup` uit, tik in de app op het QR-icoon en scan de code
+in de terminal.
+
 ## Meer sites blokkeren
 
 Pas als root `"sites"` aan in `/etc/studyblock/config.json`, bv.
